@@ -1,0 +1,32 @@
+{
+  "username": "siliconstardust",
+  "name": "Renuka Bagade",
+  "roles": ["Full-stack", "AI & ML", "Data visualization"],
+  "chips": ["CS & Business Systems student", "Pune, India"],
+  "theme": "aurora",
+  "intro": "I'm a Computer Science and Business Systems student at JSPM's Rajarshi Shahu College of Engineering, Pune. I build full-stack web apps, AI and machine learning tools, and visualizations that make data and algorithms easier to understand.",
+  "orbit": ["react", "python", "cplusplus", "fastapi", "nodejs", "mysql", "docker", "scikitlearn"],
+  "skills": [
+    {"title": "Languages", "icons": ["cplusplus", "python", "java", "javascript"]},
+    {"title": "Web", "icons": ["react", "nodejs", "express", "fastapi", "html5", "css3"]},
+    {"title": "Machine learning and data", "icons": ["scikitlearn", "pandas", "numpy", "streamlit", "jupyter"]},
+    {"title": "Databases and tools", "icons": ["mysql", "postgresql", "docker", "git", "postman"]}
+  ],
+  "projects": [
+    {"name": "IntelliTour", "description": "Plans day-by-day trips across 19 Indian destinations, matched to your interests and budget, with a shortened route.", "url": "https://github.com/siliconstardust/IntelliTour", "icons": ["react", "fastapi", "mysql"], "art": "route"},
+    {"name": "AlgoVision", "description": "Shows sorting and searching algorithms step by step, and compares two of them side by side.", "url": "https://algo-vision-fawn.vercel.app/", "icons": ["react", "javascript", "vitejs"], "art": "bars", "button": "Live demo"},
+    {"name": "Employee Attrition", "description": "Predicts who may leave from HR data. Gradient boosting written from scratch, compared with CatBoost.", "url": "https://github.com/siliconstardust/EmployeeAttrition", "icons": ["python", "scikitlearn", "streamlit"], "art": "tree"},
+    {"name": "CineCluster", "description": "Recommends similar movies from 9,700+ titles with K-Means clustering and cosine similarity.", "url": "https://github.com/siliconstardust/CineClusterAnalyzer", "icons": ["python", "scikitlearn", "pandas", "streamlit"], "art": "clusters"},
+    {"name": "Profile Stardust", "description": "The free skill that built this page. It turns any GitHub profile into an animated one.", "url": "https://github.com/siliconstardust/profile-stardust", "icons": ["python", "git"], "art": "code", "button": "Get the skill"},
+    {"name": "DivyaSetu", "description": "Books darshan slots at temples across India, with an admin dashboard for temples and bookings.", "url": "https://github.com/siliconstardust/divyasetu", "icons": ["nodejs", "express", "mysql"], "art": "wave"}
+  ],
+  "more": "More: [Redrob Ranker](https://github.com/siliconstardust/Redrob-Ranker), a hackathon entry that ranks 100,000 job candidates · [AlgoVision source](https://github.com/siliconstardust/AlgoVision)",
+  "links": [
+    {"label": "LinkedIn", "handle": "Renuka Bagade", "url": "https://www.linkedin.com/in/renuka-bagade-587817312", "icon": "linkedin"},
+    {"label": "LeetCode", "handle": "RENUKA_BAGADE", "url": "https://leetcode.com/u/RENUKA_BAGADE/", "icon": "leetcode"},
+    {"label": "Codeforces", "handle": "Renuka_Bagade", "url": "https://codeforces.com/profile/Renuka_Bagade", "icon": "codeforces"},
+    {"label": "Codolio", "handle": "Renuka_Bagade", "url": "https://codolio.com/profile/Renuka_Bagade"}
+  ],
+  "skip": ["na"],
+  "credit": true
+}
