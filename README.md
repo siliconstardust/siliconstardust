@@ -22,9 +22,10 @@ More: [DivyaSetu](https://github.com/siliconstardust/divyasetu), a temple darsha
 **Recently pushed**
 
 <!-- recent:start -->
+- [divyasetu](https://github.com/siliconstardust/divyasetu), 27 Dec 2026
+- [CineClusterAnalyzer](https://github.com/siliconstardust/CineClusterAnalyzer), 27 Dec 2026
 - [IntelliTour](https://github.com/siliconstardust/IntelliTour), 28 Nov 2026
 - [Portfolio](https://github.com/siliconstardust/Portfolio), 26 Nov 2026
-- [Obys_agency](https://github.com/siliconstardust/Obys_agency), 7 Nov 2026
 <!-- recent:end -->
 
 
