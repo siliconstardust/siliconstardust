@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "scripts" / "activity.json").read_text(encoding="utf-8"))
 A, B, BG1, BG2, BG3 = CONFIG["colours"]
 USER = CONFIG["username"]
-SANS = 'font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif"'
+FONT = "font-family:system-ui,Segoe UI,Helvetica,Arial,sans-serif"
 QUERY = """query($login: String!) { user(login: $login) {
   contributionsCollection { contributionCalendar { totalContributions
     weeks { contributionDays { contributionCount weekday date } } } }
@@ -66,9 +66,9 @@ def plural(n, word):
 
 
 def draw(calendar):
-    w, h, left, top = 1200, 400, 60, 122
+    w, h, left, top = 1200, 490, 60, 132
     weeks = calendar["weeks"]
-    dx, dy = (w - 2 * left) / max(1, len(weeks) - 1), 29
+    dx, dy = (w - 2 * left) / max(1, len(weeks) - 1), 33
     days = [(c, d) for c, week in enumerate(weeks) for d in week["contributionDays"]]
     most = max((d["contributionCount"] for _, d in days), default=0)
     stars, dust, months, last = [], [], [], None
@@ -82,12 +82,15 @@ def draw(calendar):
         first = date.fromisoformat(week["contributionDays"][0]["date"])
         if first.month != last and c < len(weeks) - 2:
             if last is not None or first.day <= 7:
-                months.append(f'<text x="{left + c * dx:.0f}" y="{h - 62}">{first:%b}</text>')
+                months.append(f'<text x="{left + c * dx:.0f}" y="392">{first:%b}</text>')
             last = first.month
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{plural(calendar["totalContributions"], "contribution")} on {plural(len(stars), "day")} in the last 12 months">',
            '<style>.t{animation:t 5s ease-in-out infinite}@keyframes t{50%{opacity:.45}}'
            '.l{stroke-dasharray:1;animation:l 14s ease-in-out infinite}@keyframes l{0%{stroke-dashoffset:1}50%,94%{stroke-dashoffset:0;opacity:.6}100%{stroke-dashoffset:0;opacity:0}}'
+           f'text{{{FONT}}}.ti{{font-size:26px;font-weight:600;fill:#fff}}.co{{font-size:20px;fill:#c9cfe6;text-anchor:end}}.mo{{font-size:16px;fill:#9aa3c4}}.ca{{font-size:19px;fill:#b4bcd8}}'
+           # the picture shrinks to about 350px on a phone, so its text has to grow
+           '@media(max-width:600px){.ti{font-size:46px}.co{font-size:36px}.mo{font-size:34px}.ca{font-size:39px}}'
            '@media(prefers-reduced-motion:reduce){*{animation:none!important}.m{display:none}}</style>',
            f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset=".55" stop-color="{BG2}"/><stop offset="1" stop-color="{BG3}"/></linearGradient>'
            f'<linearGradient id="ac" gradientUnits="userSpaceOnUse" x1="{left}" x2="{w - left}" y1="0" y2="0"><stop offset="0" stop-color="{A}"/><stop offset="1" stop-color="{B}"/></linearGradient>'
@@ -103,10 +106,10 @@ def draw(calendar):
         r = 3.2 + 6.3 * (n / most) ** .6
         out.append(f'<g class="t" style="animation-delay:-{i * 37 % 50 / 10}s"><circle cx="{x:.0f}" cy="{y}" r="{r * 2.7:.1f}" fill="url(#ha)"/>'
                    f'<circle cx="{x:.0f}" cy="{y}" r="{r:.1f}" fill="url(#ac)"/><circle cx="{x:.0f}" cy="{y}" r="{r * .42:.1f}" fill="#fff"/></g>')
-    out.append(f'<text x="34" y="47" {SANS} font-size="21" font-weight="600" fill="#fff">My year in stars</text>'
-               f'<text x="{w - 34}" y="46" {SANS} font-size="17" fill="#c9cfe6" text-anchor="end">{plural(calendar["totalContributions"], "contribution")} · {plural(len(stars), "active day")}</text>'
-               f'<g {SANS} font-size="13" fill="#9aa3c4">{"".join(months)}</g>'
-               f'<text x="34" y="{h - 24}" {SANS} font-size="14" fill="#9aa3c4">Each star is a day I contributed. Bigger star, more contributions.</text>'
+    out.append(f'<text class="ti" x="34" y="64">My year in stars</text>'
+               f'<text class="co" x="{w - 34}" y="64">{plural(calendar["totalContributions"], "contribution")} · {plural(len(stars), "active day")}</text>'
+               f'<g class="mo">{"".join(months)}</g>'
+               f'<text class="ca" x="34" y="{h - 34}">Each star is a day I contributed. Bigger means more.</text>'
                f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/></svg>')
     return "".join(out)
 
